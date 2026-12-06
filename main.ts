@@ -21,6 +21,11 @@ const LINE =
 
 // The brief demands the slice's own voice: first person, present
 // tense, speaking from inside the box. Refuse anything else.
+// The voice check: the line must open in the first person, as the
+// slice itself — "I've" is the slice speaking, not someone about it.
+if (!LINE.startsWith("I've ")) {
+  throw new Error("entry line must open in the slice's own voice");
+}
 if (LINE.includes("\n") || LINE.length < 1 || LINE.length > 140) {
   throw new Error("entry line must be a single line of 1-140 characters");
 }
